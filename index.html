@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>VUE</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <!-- <script src="https://unpkg.com/axios@1.13.2/dist/axios.min.js"></script> -->
+
+</head>
+
+<body>
+    <header class="bg-success text-center text-white">
+        <span class="h2">VUE</span>
+    </header>
+
+    <section class="container-fluid text-center" id="contenedor">
+        <div class="row">
+            <h2 class="col-12">Usuarios</h2>
+            <div class="card col-2 p-3 mt-3 mb-3" v-for="personaje in personajesFiltrados" :key="personaje.id" class="col-md-6 offset-md-3">
+                <img class="card-img-top" :src="personaje.image" :title="personaje.name">
+                <div class="card-body">
+                    <h5 class="card-title">{{personaje.name}}</h5>
+                    <p class="card-text">Ki: {{personaje.ki}}</p>
+                    <h5 class="card-title">Raza: {{personaje.race}}</h5>
+                    <button class="btn btn-primary" @click="verMas(personaje)">Ver más...</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-dark text-center text-white">
+            <div class="col-8  offset-md-2 ">
+                <button class="btn btn-primary p-2 m-3" @click="buscarRaza('Saiyan')">SAIYANS</button>
+                <button class="btn btn-primary p-2 m-3" @click="buscarRaza('Namekian')">NAMEKIAN</button>
+                <button class="btn btn-primary p-2 m-3" @click="buscarRaza('Frieza Race')">FRIEZA RACE</button>
+                <button class="btn btn-primary p-2 m-3" @click="buscarRaza('Android')">ANDROID</button>
+                <button class="btn btn-primary p-2 m-3" @click="buscarRaza('Human')">HUMAN</button>
+                
+            </div>
+            <span class="h2">Frameworks</span>
+        </div>
+    </section>
+    <script src="js/vue3.js"></script>
+    <script src="js/axios.min.js"></script>
+    <!--https://github.com/axios/axios-->
+    <script src="js/funciones.js"></script>
+</body>
+
+</html>

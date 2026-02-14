@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <title>Detalles</title>
+</head>
+
+<body>
+    <header class="bg-success text-center text-white">
+        <span class="h2">VUE</span>
+    </header>
+
+    <div id="contenedor" class="mt-3 bg-light">
+        <div class="row">
+            <div class="col-md-3">
+                <button class="btn btn-primary p-2 m-4" @click="volver">Volver</button>
+            </div>
+            <div id="card-print">
+
+            </div>
+        </div>
+        
+    </div>
+
+<script>
+    const datos = JSON.parse(localStorage.getItem('seleccionado'));
+    const card = document.getElementById('card-print');
+        if (datos) {
+            datos.forEach(personaje => {
+                card.innerHTML += `<div class="card mb-3" style="max-width: 1090px;">
+            <div class="row">
+                <div class="col-md m-3" >
+                    <img src="${personaje.image}" class="img-fluid rounded-start" >
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">${personaje.name}</h5>
+                        <p class="card-text">Descripción: <br> ${personaje.description}</p>
+                        <p class="card-text"><small class="text-body-secondary">Género: ${personaje.gender}</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>`
+        });
+        }
+</script>
+<script src="js/vue3.js"></script>
+<script src="js/axios.min.js"></script>
+<script src="js/funciones.js"></script>
+</body>
+
+</html>
